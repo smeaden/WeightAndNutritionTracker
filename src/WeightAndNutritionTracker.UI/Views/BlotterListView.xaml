@@ -1,0 +1,139 @@
+<UserControl x:Class="WeightAndNutritionTracker.UI.Views.BlotterListView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d"
+             d:DesignHeight="600" d:DesignWidth="1000">
+
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        
+        <!-- Header with date navigation -->
+        <Border Grid.Row="0" 
+                Background="#F5F5F5" 
+                BorderBrush="#E0E0E0" 
+                BorderThickness="0,0,0,1"
+                Padding="15,10">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                
+                <StackPanel Grid.Column="0" Orientation="Horizontal">
+                    <Button Content="◀ Previous Day"
+                            Command="{Binding PreviousDayCommand}"
+                            Padding="10,5"
+                            Margin="0,0,5,0"
+                            Background="#2196F3"
+                            Foreground="White"
+                            BorderThickness="0"
+                            Cursor="Hand"/>
+                    
+                    <Button Content="Today"
+                            Command="{Binding TodayCommand}"
+                            Padding="10,5"
+                            Margin="0,0,5,0"
+                            Background="#4CAF50"
+                            Foreground="White"
+                            BorderThickness="0"
+                            Cursor="Hand"/>
+                    
+                    <Button Content="Next Day ▶"
+                            Command="{Binding NextDayCommand}"
+                            Padding="10,5"
+                            Background="#2196F3"
+                            Foreground="White"
+                            BorderThickness="0"
+                            Cursor="Hand"/>
+                </StackPanel>
+                
+                <StackPanel Grid.Column="1" 
+                            Orientation="Horizontal" 
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center">
+                    <TextBlock Text="Selected Date:" 
+                               FontWeight="SemiBold"
+                               VerticalAlignment="Center"
+                               Margin="0,0,10,0"/>
+                    <DatePicker SelectedDate="{Binding SelectedDate}"
+                                FontSize="14"
+                                VerticalAlignment="Center"/>
+                </StackPanel>
+                
+                <Button Grid.Column="2"
+                        Content="🍽️ Open Blotter (Ctrl+O)"
+                        Command="{Binding OpenDayCommand}"
+                        Padding="15,5"
+                        Background="#FF9800"
+                        Foreground="White"
+                        BorderThickness="0"
+                        Cursor="Hand"
+                        FontWeight="Bold"/>
+            </Grid>
+        </Border>
+        
+        <!-- List of recent days with summaries -->
+        <DataGrid x:Name="DaysDataGrid" 
+                  Grid.Row="1"
+                  ItemsSource="{Binding RecentDays}"
+                  AutoGenerateColumns="False"
+                  CanUserAddRows="False"
+                  CanUserDeleteRows="False"
+                  IsReadOnly="True"
+                  SelectionMode="Single"
+                  GridLinesVisibility="Horizontal"
+                  HeadersVisibility="Column"
+                  RowHeight="35"
+                  Margin="10">
+            
+            <DataGrid.InputBindings>
+                <MouseBinding MouseAction="LeftDoubleClick" Command="{Binding OpenDayCommand}"/>
+                <KeyBinding Key="O" Modifiers="Ctrl" Command="{Binding OpenDayCommand}"/>
+                <KeyBinding Key="Enter" Command="{Binding OpenDayCommand}"/>                
+            </DataGrid.InputBindings>
+            
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Date" 
+                                  Binding="{Binding Date, StringFormat='{}{0:ddd, dd MMM yyyy}'}" 
+                                  Width="150"/>
+                <DataGridTextColumn Header="Calories" 
+                                  Binding="{Binding TotalCalories, StringFormat='{}{0:F0}'}" 
+                                  Width="80"/>
+                <DataGridTextColumn Header="Fat (g)" 
+                                  Binding="{Binding TotalFat, StringFormat='{}{0:F1}'}" 
+                                  Width="80"/>
+                <DataGridTextColumn Header="Sat Fat (g)" 
+                                  Binding="{Binding TotalSaturatedFat, StringFormat='{}{0:F1}'}" 
+                                  Width="90"/>
+                <DataGridTextColumn Header="Carbs (g)" 
+                                  Binding="{Binding TotalCarbs, StringFormat='{}{0:F1}'}" 
+                                  Width="80"/>
+                <DataGridTextColumn Header="Sugar (g)" 
+                                  Binding="{Binding TotalSugar, StringFormat='{}{0:F1}'}" 
+                                  Width="80"/>
+                <DataGridTextColumn Header="Protein (g)" 
+                                  Binding="{Binding TotalProtein, StringFormat='{}{0:F1}'}" 
+                                  Width="90"/>
+                <DataGridTextColumn Header="Salt (g)" 
+                                  Binding="{Binding TotalSalt, StringFormat='{}{0:F2}'}" 
+                                  Width="80"/>
+                <DataGridTextColumn Header="Fibre (g)" 
+                                  Binding="{Binding TotalFibre, StringFormat='{}{0:F1}'}" 
+                                  Width="80"/>
+                <DataGridTextColumn Header="Alcohol (ml)" 
+                                  Binding="{Binding TotalAlcoholMl, StringFormat='{}{0:F1}'}" 
+                                  Width="100"/>
+                <DataGridTextColumn Header="F/V (g)" 
+                                  Binding="{Binding TotalFruitVeg, StringFormat='{}{0:F0}'}" 
+                                  Width="80"/>
+            </DataGrid.Columns>
+        </DataGrid>
+    </Grid>
+</UserControl>

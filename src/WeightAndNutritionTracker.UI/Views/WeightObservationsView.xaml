@@ -1,0 +1,273 @@
+<UserControl x:Class="WeightAndNutritionTracker.UI.Views.WeightObservationsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:behaviors="clr-namespace:WeightAndNutritionTracker.UI.Behaviors"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d"
+             d:DesignHeight="600" d:DesignWidth="1200">
+    
+    <UserControl.Resources>
+        <Style x:Key="LabelStyle" TargetType="TextBlock">
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Margin" Value="0,0,0,5"/>
+        </Style>
+        
+        <Style x:Key="TextBoxStyle" TargetType="TextBox">
+            <Setter Property="Padding" Value="5"/>
+            <Setter Property="Margin" Value="0,0,0,15"/>
+        </Style>
+    </UserControl.Resources>
+    
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="2*"/>
+            <ColumnDefinition Width="3*"/>
+        </Grid.ColumnDefinitions>
+        
+        <!-- Left side - DataGrid -->
+        <Border Grid.Column="0" 
+                Margin="10" 
+                BorderBrush="#E0E0E0" 
+                BorderThickness="1"
+                Background="White">
+            <DataGrid ItemsSource="{Binding Observations}"
+                      SelectedItem="{Binding SelectedObservation}"
+                      AutoGenerateColumns="False"
+                      CanUserAddRows="False"
+                      CanUserDeleteRows="False"
+                      IsReadOnly="True"
+                      SelectionMode="Single"
+                      GridLinesVisibility="Horizontal"
+                      HeadersVisibility="Column"
+                      RowHeight="35">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Date &amp; Time" 
+                                      Binding="{Binding ObservedAt, StringFormat='{}{0:dd/MM/yyyy HH:mm}'}" 
+                                      Width="140"/>
+                    <DataGridTextColumn Header="Weight (kg)" 
+                                      Binding="{Binding Weight, StringFormat='{}{0:F2}'}" 
+                                      Width="90"/>
+                    <DataGridTextColumn Header="Body Fat %" 
+                                      Binding="{Binding BodyFatPercentage, StringFormat='{}{0:F1}'}" 
+                                      Width="80"/>
+                    <DataGridTextColumn Header="BMI" 
+                                      Binding="{Binding BMI, StringFormat='{}{0:F1}'}" 
+                                      Width="60"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Border>
+        
+        <!-- Right side - Form -->
+        <Border Grid.Column="1" 
+                Margin="10" 
+                Padding="20"
+                Background="White"
+                BorderBrush="#E0E0E0"
+                BorderThickness="1">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <StackPanel>
+                    <TextBlock Text="Weight Observation Details" 
+                               FontSize="18" 
+                               FontWeight="Bold" 
+                               Margin="0,0,0,20"/>
+                    
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        
+                        <!-- Date -->
+                        <StackPanel Grid.Column="0" Margin="0,0,10,0">
+                            <TextBlock Text="Date" Style="{StaticResource LabelStyle}"/>
+                            <DatePicker SelectedDate="{Binding ObservedDate}" 
+                                      Margin="0,0,0,15"/>
+                        </StackPanel>
+                        
+                        <!-- Time -->
+                        <StackPanel Grid.Column="1" Margin="10,0,0,0">
+                            <TextBlock Text="Time" Style="{StaticResource LabelStyle}"/>
+                            <TextBox Text="{Binding ObservedTime, StringFormat='hh\\:mm', UpdateSourceTrigger=LostFocus}"
+                                   behaviors:TextBoxBehaviors.SelectAllOnFocus="True"
+                                   Style="{StaticResource TextBoxStyle}"/>
+                        </StackPanel>
+                    </Grid>
+                    
+                    <!-- Weight -->
+                    <TextBlock Text="Weight (kg)" Style="{StaticResource LabelStyle}"/>
+                    <TextBox Text="{Binding Weight, UpdateSourceTrigger=LostFocus}" 
+                             behaviors:TextBoxBehaviors.SelectAllOnFocus="True"
+                             Style="{StaticResource TextBoxStyle}"/>
+                    
+                    <!-- Body Fat % and kg side by side -->
+                    <Grid Margin="0,0,0,15">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="20"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="Body Fat %" Style="{StaticResource LabelStyle}"/>
+                            <TextBox Text="{Binding BodyFatPercentage, UpdateSourceTrigger=LostFocus}" 
+                                    behaviors:TextBoxBehaviors.SelectAllOnFocus="True"
+                                    Padding="5"
+                                    Margin="0"/>
+                        </StackPanel>
+                        
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Text="Body Fat (kg)" 
+                                    Style="{StaticResource LabelStyle}"
+                                    Foreground="#2196F3"/>
+                            <Border Background="#E3F2FD" 
+                                    Padding="5"
+                                    BorderBrush="#2196F3"
+                                    BorderThickness="1">
+                                <TextBlock Text="{Binding BodyFatKg, StringFormat='{}{0:F2}'}" 
+                                        FontSize="14"
+                                        FontWeight="Bold"
+                                        Foreground="#2196F3"/>
+                            </Border>
+                        </StackPanel>
+                    </Grid>
+                    
+                    <!-- Total Body Water % and kg side by side -->
+                    <Grid Margin="0,0,0,15">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="20"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="Total Body Water %" Style="{StaticResource LabelStyle}"/>
+                            <TextBox Text="{Binding TotalBodyWaterPercentage, UpdateSourceTrigger=LostFocus}" 
+                                    behaviors:TextBoxBehaviors.SelectAllOnFocus="True"
+                                    Padding="5"
+                                    Margin="0"/>
+                        </StackPanel>
+                        
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Text="Total Body Water (kg)" 
+                                    Style="{StaticResource LabelStyle}"
+                                    Foreground="#2196F3"/>
+                            <Border Background="#E3F2FD" 
+                                    Padding="5"
+                                    BorderBrush="#2196F3"
+                                    BorderThickness="1">
+                                <TextBlock Text="{Binding TotalBodyWaterKg, StringFormat='{}{0:F2}'}" 
+                                        FontSize="14"
+                                        FontWeight="Bold"
+                                        Foreground="#2196F3"/>
+                            </Border>
+                        </StackPanel>
+                    </Grid>
+                    
+                    <!-- Muscle % and kg side by side -->
+                    <Grid Margin="0,0,0,15">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="20"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="Muscle %" Style="{StaticResource LabelStyle}"/>
+                            <TextBox Text="{Binding MusclePercentage, UpdateSourceTrigger=LostFocus}" 
+                                    behaviors:TextBoxBehaviors.SelectAllOnFocus="True"
+                                    Padding="5"
+                                    Margin="0"/>
+                        </StackPanel>
+                        
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Text="Muscle (kg)" 
+                                    Style="{StaticResource LabelStyle}"
+                                    Foreground="#2196F3"/>
+                            <Border Background="#E3F2FD" 
+                                    Padding="5"
+                                    BorderBrush="#2196F3"
+                                    BorderThickness="1">
+                                <TextBlock Text="{Binding MuscleKg, StringFormat='{}{0:F2}'}" 
+                                        FontSize="14"
+                                        FontWeight="Bold"
+                                        Foreground="#2196F3"/>
+                            </Border>
+                        </StackPanel>
+                    </Grid>
+                    
+                    <!-- Bone Weight -->
+                    <TextBlock Text="Bone Weight (kg)" Style="{StaticResource LabelStyle}"/>
+                    <TextBox Text="{Binding BoneWeightKg, UpdateSourceTrigger=LostFocus}" 
+                             behaviors:TextBoxBehaviors.SelectAllOnFocus="True"
+                             Style="{StaticResource TextBoxStyle}"/>
+                    
+                    <!-- Basal Calories -->
+                    <TextBlock Text="Basal Calories" Style="{StaticResource LabelStyle}"/>
+                    <TextBox Text="{Binding BasalCalories, UpdateSourceTrigger=LostFocus}" 
+                             behaviors:TextBoxBehaviors.SelectAllOnFocus="True"
+                             Style="{StaticResource TextBoxStyle}"/>
+                    
+                    <!-- BMI -->
+                    <TextBlock Text="BMI" Style="{StaticResource LabelStyle}"/>
+                    <TextBox Text="{Binding BMI, UpdateSourceTrigger=LostFocus}" 
+                             behaviors:TextBoxBehaviors.SelectAllOnFocus="True"
+                             Style="{StaticResource TextBoxStyle}"/>
+                    
+                    <!-- Notes -->
+                    <TextBlock Text="Notes" Style="{StaticResource LabelStyle}"/>
+                    <TextBox Text="{Binding Notes, UpdateSourceTrigger=PropertyChanged}" 
+                             TextWrapping="Wrap"
+                             AcceptsReturn="True"
+                             Height="80"
+                             VerticalScrollBarVisibility="Auto"
+                             Style="{StaticResource TextBoxStyle}"/>
+                    
+                    <!-- Buttons -->
+                    <StackPanel Orientation="Horizontal" 
+                                HorizontalAlignment="Center"
+                                Margin="0,20,0,0">
+                        <Button Content="Add New"
+                                Command="{Binding AddCommand}"
+                                Padding="20,10"
+                                Margin="0,0,10,0"
+                                Background="#4CAF50"
+                                Foreground="White"
+                                BorderThickness="0"
+                                FontSize="14"
+                                Cursor="Hand"/>
+                        
+                        <Button Content="Update"
+                                Command="{Binding UpdateCommand}"
+                                Padding="20,10"
+                                Margin="0,0,10,0"
+                                Background="#2196F3"
+                                Foreground="White"
+                                BorderThickness="0"
+                                FontSize="14"
+                                Cursor="Hand"/>
+                        
+                        <Button Content="Delete"
+                                Command="{Binding DeleteCommand}"
+                                Padding="20,10"
+                                Margin="0,0,10,0"
+                                Background="#F44336"
+                                Foreground="White"
+                                BorderThickness="0"
+                                FontSize="14"
+                                Cursor="Hand"/>
+                        
+                        <Button Content="Clear"
+                                Command="{Binding ClearCommand}"
+                                Padding="20,10"
+                                Background="#9E9E9E"
+                                Foreground="White"
+                                BorderThickness="0"
+                                FontSize="14"
+                                Cursor="Hand"/>
+                    </StackPanel>
+                </StackPanel>
+            </ScrollViewer>
+        </Border>
+    </Grid>
+</UserControl>
